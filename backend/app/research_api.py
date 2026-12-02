@@ -87,7 +87,13 @@ def make_research_router(guarded):
                     if event is None:
                         break
                     yield (
-                        json.dumps(event, allow_nan=False, separators=(",", ":")) + "\n"
+                        json.dumps(
+                            event,
+                            default=_numpy_json_default,
+                            allow_nan=False,
+                            separators=(",", ":"),
+                        )
+                        + "\n"
                     )
             finally:
                 stopped.set()
@@ -99,3 +105,22 @@ def make_research_router(guarded):
         )
 
     return router
+
+
+def _numpy_json_default(value):
+    """Convert NumPy values to native JSON-compatible Python types."""
+    import numpy as np
+
+    if isinstance(value, np.bool_):
+        return bool(value)
+
+    if isinstance(value, np.integer):
+        return int(value)
+
+    if isinstance(value, np.floating):
+        return float(value)
+
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")

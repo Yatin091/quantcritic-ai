@@ -390,17 +390,22 @@ def research_v4(
                 ts = r["trades"]
                 dev_evidence.update(
                     trades=len(ts),
-                    stop_inside_signal=sum(
-                        (
-                            t["stop"] > t["signal_ohlc"]["low"]
-                            if t["direction"] == "long"
-                            else t["stop"] < t["signal_ohlc"]["high"]
+                    stop_inside_signal=int(
+                        sum(
+                            (
+                                t["stop"] > t["signal_ohlc"]["low"]
+                                if t["direction"] == "long"
+                                else t["stop"] < t["signal_ohlc"]["high"]
+                            )
+                            for t in ts
+                            if t.get("signal_ohlc")
                         )
-                        for t in ts
-                        if t.get("signal_ohlc")
                     ),
-                    same_bar_stops=sum(
-                        t["exit_reason"] == "stop" and t["bars_held"] == 1 for t in ts
+                    same_bar_stops=int(
+                        sum(
+                            t["exit_reason"] == "stop" and t["bars_held"] == 1
+                            for t in ts
+                        )
                     ),
                 )
                 from .targeted_research import evidence
