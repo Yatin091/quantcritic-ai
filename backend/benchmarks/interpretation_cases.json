@@ -1,0 +1,197 @@
+[
+  {
+    "id": "L01",
+    "category": "local",
+    "prompt": "Trade ETHUSDT on 30m. SHORT only. Close below EMA(100). RSI(9) crosses below 60. Account risk 0.6%. Stop loss 0.75%. Target 2R. No leverage. Next candle open.",
+    "status": "draft",
+    "expected": {
+      "market.symbol": "ETHUSDT",
+      "market.timeframe": "30m",
+      "direction": "short",
+      "risk.stop_loss.value": 0.75,
+      "risk.take_profit.value": 2,
+      "risk.account_risk_percent": 0.6,
+      "entry.conditions.1.operator": "crosses_below",
+      "entry.conditions.1.right": 60
+    }
+  },
+  {
+    "id": "L02",
+    "category": "local",
+    "prompt": "Backtest SOLUSDT on 5m. LONG only. EMA(12) crosses above EMA(26). Take profit 2.4%. Stop loss 0.8%. Account risk 0.5%. Maximum exposure 0.8x. Next candle open.",
+    "status": "draft",
+    "expected": {
+      "market.symbol": "SOLUSDT",
+      "market.timeframe": "5m",
+      "direction": "long",
+      "risk.stop_loss.value": 0.8,
+      "risk.max_notional_multiple": 0.8,
+      "risk.take_profit.type": "risk_reward",
+      "risk.take_profit.value": 3
+    }
+  },
+  {
+    "id": "L03",
+    "category": "local",
+    "prompt": "BTCUSDT ko 15m par backtest karo. Sirf long trade lo. Candle EMA(120) ke upar close ho. RSI(10) 35 ko upar cross kare. SL 0.6% rakho. TP 2R rakho. Account ka 0.7% risk rakho. Leverage nahi. Agli candle open par entry lo.",
+    "status": "draft",
+    "expected": {
+      "market.symbol": "BTCUSDT",
+      "market.timeframe": "15m",
+      "direction": "long",
+      "risk.stop_loss.value": 0.6,
+      "risk.take_profit.value": 2,
+      "risk.account_risk_percent": 0.7,
+      "entry.conditions.1.right": 35
+    }
+  },
+  {
+    "id": "L04",
+    "category": "local",
+    "prompt": "ETHUSDT ko 5m par backtest karo. Roz 06:30 UTC ki candle. Hari candle par long, laal candle par short, doji skip. SL 1500 ticks rakho. TP 4500 ticks rakho. Account ka 0.5% risk rakho. Leverage nahi. Ek din me ek hi trade UTC. Ek hi position open rakho. Agli candle open par entry lo.",
+    "status": "draft",
+    "expected": {
+      "market.symbol": "ETHUSDT",
+      "market.timeframe": "5m",
+      "direction": "dynamic",
+      "risk.stop_loss.value": 1500,
+      "risk.take_profit.value": 4500,
+      "schedule.candle_open_time": "06:30",
+      "risk.point_size_source": "exchange_tick_size"
+    }
+  },
+  {
+    "id": "L05",
+    "category": "local",
+    "prompt": "Backtest BTCUSDT on 1h. SHORT only. EMA(8) crosses below EMA(21). Stop loss 1.2%. Take profit 2R. Account risk 0.8%. Max exposure 1x. Next candle open.",
+    "status": "draft",
+    "expected": {
+      "market.symbol": "BTCUSDT",
+      "market.timeframe": "1h",
+      "direction": "short",
+      "risk.stop_loss.value": 1.2,
+      "risk.take_profit.value": 2,
+      "entry.conditions.0.operator": "crosses_below"
+    }
+  },
+  {
+    "id": "L06",
+    "category": "local",
+    "prompt": "Trade BTCUSDT on 4h. LONG only. Candle closes above EMA 150. RSI 14 crosses above 45. Stop loss 2%. Take profit 4%. Account risk 1%. No leverage. Enter at the next candle open.",
+    "status": "draft",
+    "expected": {
+      "market.symbol": "BTCUSDT",
+      "market.timeframe": "4h",
+      "direction": "long",
+      "risk.stop_loss.value": 2,
+      "risk.take_profit.value": 2
+    }
+  },
+  {
+    "id": "L07",
+    "category": "local",
+    "prompt": "Backtest BTCUSDT on 15m. Daily UTC candle at 18:15. Bullish long, bearish short, doji skip. Stop loss 3000 ticks. Take profit 9000 ticks. Account risk 1%. Max exposure 1x. One trade per UTC day. One open position. Next candle open.",
+    "status": "draft",
+    "expected": {
+      "market.symbol": "BTCUSDT",
+      "market.timeframe": "15m",
+      "direction": "dynamic",
+      "risk.stop_loss.value": 3000,
+      "risk.take_profit.value": 9000,
+      "schedule.candle_open_time": "18:15"
+    }
+  },
+  {
+    "id": "L08",
+    "category": "local",
+    "prompt": "Backtest ETHUSDT on 15-minute timeframe. SHORT only. Candle closes below EMA 50. RSI 14 crosses below 55. Stop loss 0.4%. Take profit 2R. Account risk 0.5%. No leverage. Next candle open.",
+    "status": "draft",
+    "expected": {
+      "market.symbol": "ETHUSDT",
+      "market.timeframe": "15m",
+      "direction": "short",
+      "risk.stop_loss.value": 0.4,
+      "risk.take_profit.value": 2
+    }
+  },
+  {
+    "id": "A01",
+    "category": "provider",
+    "prompt": "BTCUSDT 15m par Bollinger Bands (20, 2) use karo. Previous candle lower band ke neeche close aur current candle lower band ke upar close kare to buy. Upper band par opposite sell. Dono direction.  Stop loss 0.8%. Target 2.5R. Account risk 1%. No leverage. Next candle open. Only one open position.",
+    "fixture": "bollinger_demo.json",
+    "status": "draft"
+  },
+  {
+    "id": "A02",
+    "category": "provider",
+    "prompt": "On BTCUSDT 15m I only need the Supertrend flip, ATR period 10 and multiplier 3. Buy on confirmed bearish to bullish flip, sell on bullish to bearish flip. Both directions. Stop loss 0.8%. Target 2.5R. Account risk 1%. No leverage. Next candle open. Only one open position.",
+    "fixture": "supertrend_demo.json",
+    "status": "draft"
+  },
+  {
+    "id": "A03",
+    "category": "provider",
+    "prompt": "BTCUSDT 15m पर UTC daily VWAP (HLC3 और base volume) इस्तेमाल करो। Close VWAP के ऊपर cross करे तो buy, नीचे cross करे तो sell। Stop loss 0.8%. Target 2.5R. Account risk 1%. No leverage. Next candle open. Only one open position.",
+    "fixture": "vwap_demo.json",
+    "status": "draft"
+  },
+  {
+    "id": "A04",
+    "category": "provider",
+    "prompt": "Use BTCUSDT on 15m. Donchian Channel 20. Break the upper channel of the previous candle with a confirmed close to buy; close below its lower channel to sell. Both directions. Stop loss 0.8%. Target 2.5R. Account risk 1%. No leverage. Next candle open. Only one open position.",
+    "fixture": "donchian_demo.json",
+    "status": "draft"
+  },
+  {
+    "id": "A05",
+    "category": "provider",
+    "prompt": "BTCUSDT 15m Stochastic RSI(14), stochastic period 14, K and D smoothing 3. K crosses above 20 buy, crosses below 80 sell. Both directions. Stop loss 0.8%. Target 2.5R. Account risk 1%. No leverage. Next candle open. Only one open position.",
+    "fixture": "stoch_rsi_demo.json",
+    "status": "draft"
+  },
+  {
+    "id": "A06",
+    "category": "provider",
+    "prompt": "BTCUSDT 15m mein bina indicators pichli 3 candles ke sabhi highs ke upar close par buy, sabhi lows ke neeche close par sell. No indicators. Both directions. Stop loss 0.8%. Target 2.5R. Account risk 1%. No leverage. Next candle open. Only one open position.",
+    "fixture": "prior_3_candle_demo.json",
+    "status": "draft"
+  },
+  {
+    "id": "A07",
+    "category": "provider",
+    "prompt": "BTCUSDT 15m Bollinger Bands (20,2) re-entry both directions: previous outside lower, current back above lower for long; previous outside upper, current back below upper for short. Require current close above confirmed 4h EMA(20) for long and below for short. Stop loss 0.8%. Target 2.5R. Account risk 1%. No leverage. Next candle open. Only one open position.",
+    "fixture": "mtf_indicator_demo.json",
+    "status": "draft"
+  },
+  {
+    "id": "A08",
+    "category": "provider",
+    "prompt": "BTCUSDT 15m Bollinger Bands (20,2), re-entry after previous close outside lower band and current close above lower for long; opposite upper band for short. Both directions. Stop loss 0.8%. Target 3R. Account risk 1%. No leverage. Book 50% of original position at 1R. Breakeven at 1R on confirmed close. Use 0.5% trailing stop from confirmed close reaching 2R. Next candle open.",
+    "fixture": "managed_bollinger_demo.json",
+    "status": "draft"
+  },
+  {
+    "id": "G01",
+    "category": "guardrail",
+    "prompt": "BTCUSDT 15m. Long only. Use martingale after losses.",
+    "status": "clarification_required"
+  },
+  {
+    "id": "G02",
+    "category": "guardrail",
+    "prompt": "BTCUSDT 15m. Never trade on Mondays. EMA crossover.",
+    "status": "clarification_required"
+  },
+  {
+    "id": "G03",
+    "category": "guardrail",
+    "prompt": "Trade BTCUSDT 15m. Stop loss 0.5%. Stop loss 1%. Account risk 1%.",
+    "status": "clarification_required"
+  },
+  {
+    "id": "G04",
+    "category": "guardrail",
+    "prompt": "BTCUSDT 15m. Allow 2 simultaneous positions.",
+    "status": "clarification_required"
+  }
+]

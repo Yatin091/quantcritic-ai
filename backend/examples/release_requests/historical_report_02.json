@@ -1,0 +1,180 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "BTCUSDT 15m 1h OB Rejection LONG/SHORT",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m"
+    },
+    "direction": "both",
+    "schedule": null,
+    "trading_window": null,
+    "allowed_weekdays": null,
+    "max_trades_per_day": null,
+    "swing_length": 5,
+    "indicators": [],
+    "bias": null,
+    "entry": null,
+    "entries": null,
+    "sequence": [],
+    "setups": {
+      "long": {
+        "sequence": [
+          {
+            "id": "ob",
+            "event": "order_block",
+            "timeframe": "1h",
+            "direction": "bullish",
+            "within_bars": 20,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          },
+          {
+            "id": "ret",
+            "event": "zone_retest",
+            "timeframe": "15m",
+            "direction": "bullish",
+            "within_bars": 100,
+            "reference": "$ob.zone",
+            "tolerance_percent": 0.2,
+            "confirmation": "wick_rejection",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          }
+        ],
+        "invalidation": {
+          "reference": "$ob.low",
+          "condition": "close_below",
+          "timeframe": "1h"
+        }
+      },
+      "short": {
+        "sequence": [
+          {
+            "id": "ob",
+            "event": "order_block",
+            "timeframe": "1h",
+            "direction": "bearish",
+            "within_bars": 20,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          },
+          {
+            "id": "ret",
+            "event": "zone_retest",
+            "timeframe": "15m",
+            "direction": "bearish",
+            "within_bars": 100,
+            "reference": "$ob.zone",
+            "tolerance_percent": 0.2,
+            "confirmation": "wick_rejection",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          }
+        ],
+        "invalidation": {
+          "reference": "$ob.high",
+          "condition": "close_above",
+          "timeframe": "1h"
+        }
+      }
+    },
+    "setup_tracking": "auto",
+    "position_exit": {
+      "max_holding_bars": 192,
+      "long": null,
+      "short": null
+    },
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": 1,
+      "sizing_policy": "rpt_initial",
+      "account_risk_usdt": null,
+      "fixed_quantity": null,
+      "pip_size": null,
+      "max_notional_multiple": null,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "reference_level",
+        "value": 1,
+        "reference": "$ob.low",
+        "buffer_percent": 0,
+        "buffer_price_distance": 50,
+        "short_reference": "$ob.high"
+      },
+      "take_profit": {
+        "reference": null,
+        "type": "risk_reward",
+        "value": 4
+      },
+      "exit_management": {
+        "trailing_stop": null,
+        "breakeven": {
+          "trigger_r": 2,
+          "trigger_mode": "touch"
+        },
+        "stop_locks": [],
+        "partial_targets": []
+      }
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "binance",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 70080
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 0,
+    "slippage_bps": 0
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "BTCUSDT \u00b7 5m \u00b7 00:00 UTC Candle Direction",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "5m"
+    },
+    "direction": "dynamic",
+    "schedule": {
+      "timezone": "UTC",
+      "candle_open_time": "00:00",
+      "frequency": "daily",
+      "max_trades_per_day": 1,
+      "signal": "candle_direction",
+      "doji": "skip"
+    },
+    "trading_window": null,
+    "swing_length": 3,
+    "indicators": [],
+    "bias": null,
+    "entry": null,
+    "entries": null,
+    "sequence": [],
+    "setups": null,
+    "position_exit": null,
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": 1.0,
+      "account_risk_usdt": null,
+      "pip_size": null,
+      "max_notional_multiple": 1.0,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "price_distance",
+        "value": 200.0,
+        "reference": null,
+        "buffer_percent": 0.0,
+        "buffer_price_distance": 0.0,
+        "short_reference": null
+      },
+      "take_profit": {
+        "reference": null,
+        "type": "price_distance",
+        "value": 1000.0
+      },
+      "exit_management": {
+        "trailing_stop": null,
+        "breakeven": {
+          "trigger_r": 3.0,
+          "trigger_mode": "touch"
+        },
+        "partial_targets": []
+      }
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "inline",
+    "candles": [
+      {
+        "timestamp": 0,
+        "open": 9990,
+        "high": 10000,
+        "low": 9990,
+        "close": 10000,
+        "volume": 1
+      },
+      {
+        "timestamp": 300000,
+        "open": 10000,
+        "high": 10650,
+        "low": 9990,
+        "close": 10300,
+        "volume": 1
+      },
+      {
+        "timestamp": 600000,
+        "open": 10300,
+        "high": 10310,
+        "low": 9990,
+        "close": 10000,
+        "volume": 1
+      }
+    ]
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 4,
+    "slippage_bps": 2
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "BTCUSDT 5m Sweep CHoCH FVG Retest LONG/SHORT",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "5m"
+    },
+    "direction": "both",
+    "schedule": null,
+    "trading_window": null,
+    "allowed_weekdays": null,
+    "max_trades_per_day": null,
+    "swing_length": 5,
+    "indicators": [],
+    "bias": null,
+    "entry": null,
+    "entries": null,
+    "sequence": [],
+    "setups": {
+      "long": {
+        "sequence": [
+          {
+            "id": "sweep",
+            "event": "liquidity_sweep",
+            "timeframe": "5m",
+            "direction": "bullish",
+            "within_bars": 20,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          },
+          {
+            "id": "choch",
+            "event": "choch",
+            "timeframe": "5m",
+            "direction": "bullish",
+            "within_bars": 20,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          },
+          {
+            "id": "gap",
+            "event": "fvg",
+            "timeframe": "5m",
+            "direction": "bullish",
+            "within_bars": 10,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          },
+          {
+            "id": "retest",
+            "event": "zone_retest",
+            "timeframe": "5m",
+            "direction": "bullish",
+            "within_bars": 30,
+            "reference": "$gap.zone",
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          }
+        ],
+        "invalidation": {
+          "reference": "$sweep.low",
+          "condition": "close_below",
+          "timeframe": null
+        }
+      },
+      "short": {
+        "sequence": [
+          {
+            "id": "sweep",
+            "event": "liquidity_sweep",
+            "timeframe": "5m",
+            "direction": "bearish",
+            "within_bars": 20,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          },
+          {
+            "id": "choch",
+            "event": "choch",
+            "timeframe": "5m",
+            "direction": "bearish",
+            "within_bars": 20,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          },
+          {
+            "id": "gap",
+            "event": "fvg",
+            "timeframe": "5m",
+            "direction": "bearish",
+            "within_bars": 10,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          },
+          {
+            "id": "retest",
+            "event": "zone_retest",
+            "timeframe": "5m",
+            "direction": "bearish",
+            "within_bars": 30,
+            "reference": "$gap.zone",
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null,
+            "ob_mode": "legacy",
+            "ob_zone": "wick",
+            "ob_require_fvg": false,
+            "fvg_mode": "legacy",
+            "min_gap_percent": 0,
+            "sweep_mode": "legacy"
+          }
+        ],
+        "invalidation": {
+          "reference": "$sweep.high",
+          "condition": "close_above",
+          "timeframe": null
+        }
+      }
+    },
+    "setup_tracking": "auto",
+    "position_exit": {
+      "max_holding_bars": 96,
+      "long": null,
+      "short": null
+    },
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": 1,
+      "sizing_policy": "rpt_initial",
+      "account_risk_usdt": null,
+      "fixed_quantity": null,
+      "pip_size": null,
+      "max_notional_multiple": null,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "reference_level",
+        "value": 1,
+        "reference": "$sweep.low",
+        "buffer_percent": 0,
+        "buffer_price_distance": 50,
+        "short_reference": "$sweep.high"
+      },
+      "take_profit": {
+        "reference": null,
+        "type": "risk_reward",
+        "value": 3
+      },
+      "exit_management": {
+        "trailing_stop": null,
+        "breakeven": {
+          "trigger_r": 2,
+          "trigger_mode": "touch"
+        },
+        "stop_locks": [
+          {
+            "trigger_r": 2.5,
+            "lock_r": 1,
+            "trigger_mode": "touch"
+          }
+        ],
+        "partial_targets": []
+      }
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "binance",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 210240
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 0,
+    "slippage_bps": 0
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "BTCUSDT \u00b7 5m \u00b7 Weekdays \u00b7 1% RPT research",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "5m"
+    },
+    "direction": "dynamic",
+    "schedule": {
+      "timezone": "UTC",
+      "candle_open_time": "00:00",
+      "frequency": "daily",
+      "max_trades_per_day": 1,
+      "signal": "candle_direction",
+      "doji": "skip",
+      "allowed_weekdays": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday"
+      ]
+    },
+    "trading_window": null,
+    "swing_length": 3,
+    "indicators": [],
+    "bias": null,
+    "entry": null,
+    "entries": null,
+    "sequence": [],
+    "setups": null,
+    "position_exit": null,
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": 1,
+      "account_risk_usdt": null,
+      "pip_size": null,
+      "max_notional_multiple": null,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "price_distance",
+        "value": 200.0,
+        "reference": null,
+        "buffer_percent": 0.0,
+        "buffer_price_distance": 0.0,
+        "short_reference": null
+      },
+      "take_profit": {
+        "reference": null,
+        "type": "price_distance",
+        "value": 1200.0
+      },
+      "exit_management": {
+        "trailing_stop": null,
+        "breakeven": null,
+        "stop_locks": [
+          {
+            "trigger_r": 3.0,
+            "lock_r": 1.25,
+            "trigger_mode": "touch"
+          }
+        ],
+        "partial_targets": []
+      },
+      "sizing_policy": "rpt_research",
+      "fixed_quantity": null
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "binance",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 210240
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 4,
+    "slippage_bps": 2
+  }
+}

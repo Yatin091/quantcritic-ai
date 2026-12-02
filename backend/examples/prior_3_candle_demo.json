@@ -1,0 +1,74 @@
+{
+  "strategy": {
+    "name": "BTCUSDT \u00b7 15m \u00b7 Prior 3-candle Breakout",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m"
+    },
+    "direction": "both",
+    "indicators": [],
+    "entries": {
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "greater_than",
+            "right": "high[1]"
+          },
+          {
+            "left": "close",
+            "operator": "greater_than",
+            "right": "high[2]"
+          },
+          {
+            "left": "close",
+            "operator": "greater_than",
+            "right": "high[3]"
+          }
+        ]
+      },
+      "short": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "less_than",
+            "right": "low[1]"
+          },
+          {
+            "left": "close",
+            "operator": "less_than",
+            "right": "low[2]"
+          },
+          {
+            "left": "close",
+            "operator": "less_than",
+            "right": "low[3]"
+          }
+        ]
+      }
+    },
+    "risk": {
+      "account_risk_percent": 1,
+      "max_notional_multiple": 1,
+      "stop_loss": {
+        "type": "percent",
+        "value": 0.8
+      },
+      "take_profit": {
+        "type": "risk_reward",
+        "value": 2.5
+      }
+    }
+  },
+  "data": {
+    "source": "demo",
+    "count": 15000
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 4,
+    "slippage_bps": 2
+  }
+}

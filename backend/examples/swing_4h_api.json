@@ -1,0 +1,106 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "ETHUSDT \u00b7 4h \u00b7 EMA 20/50 Crossover \u00b7 LONG",
+    "market": {
+      "symbol": "ETHUSDT",
+      "timeframe": "4h"
+    },
+    "direction": "long",
+    "schedule": null,
+    "trading_window": null,
+    "swing_length": 3,
+    "indicators": [
+      {
+        "id": "ema_20",
+        "type": "EMA",
+        "timeframe": null,
+        "period": 20,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2.0,
+        "multiplier": 3.0,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      },
+      {
+        "id": "ema_50",
+        "type": "EMA",
+        "timeframe": null,
+        "period": 50,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2.0,
+        "multiplier": 3.0,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      }
+    ],
+    "bias": null,
+    "entry": {
+      "mode": "all",
+      "conditions": [
+        {
+          "left": "ema_20",
+          "operator": "crosses_above",
+          "right": "ema_50"
+        }
+      ]
+    },
+    "entries": null,
+    "sequence": [],
+    "setups": null,
+    "position_exit": {
+      "max_holding_bars": 84,
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "crosses_below",
+            "right": "ema_50"
+          }
+        ]
+      },
+      "short": null
+    },
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": 1.0,
+      "account_risk_usdt": null,
+      "pip_size": null,
+      "max_notional_multiple": 1.0,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "percent",
+        "value": 3.0,
+        "reference": null,
+        "buffer_percent": 0.0
+      },
+      "take_profit": {
+        "reference": null,
+        "type": "none",
+        "value": 3.0
+      },
+      "exit_management": null
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "binance",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 4380,
+    "candles": null
+  },
+  "settings": {
+    "initial_capital": 10000.0,
+    "fee_bps": 4.0,
+    "slippage_bps": 2.0
+  }
+}

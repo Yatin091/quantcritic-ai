@@ -1,0 +1,123 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "SOLUSDT 15m EMA 12/21 Crossover",
+    "market": {
+      "symbol": "SOLUSDT",
+      "timeframe": "15m"
+    },
+    "direction": "both",
+    "schedule": null,
+    "trading_window": null,
+    "allowed_weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+    ],
+    "max_trades_per_day": null,
+    "swing_length": 3,
+    "indicators": [
+      {
+        "id": "ema12",
+        "type": "EMA",
+        "timeframe": null,
+        "period": 12,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2,
+        "multiplier": 3,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      },
+      {
+        "id": "ema21",
+        "type": "EMA",
+        "timeframe": null,
+        "period": 21,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2,
+        "multiplier": 3,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      }
+    ],
+    "bias": null,
+    "entry": null,
+    "entries": {
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "ema12",
+            "operator": "crosses_above",
+            "right": "ema21"
+          }
+        ]
+      },
+      "short": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "ema12",
+            "operator": "crosses_below",
+            "right": "ema21"
+          }
+        ]
+      }
+    },
+    "sequence": [],
+    "setups": null,
+    "setup_tracking": "auto",
+    "position_exit": {
+      "max_holding_bars": 8,
+      "long": null,
+      "short": null
+    },
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": 1,
+      "sizing_policy": "rpt_initial",
+      "account_risk_usdt": null,
+      "fixed_quantity": null,
+      "pip_size": null,
+      "max_notional_multiple": null,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "percent",
+        "value": 0.5,
+        "reference": null,
+        "buffer_percent": 0,
+        "buffer_price_distance": 0,
+        "short_reference": null
+      },
+      "take_profit": {
+        "reference": null,
+        "type": "risk_reward",
+        "value": 3
+      },
+      "exit_management": null
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "binance",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 70080
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 0,
+    "slippage_bps": 0
+  }
+}

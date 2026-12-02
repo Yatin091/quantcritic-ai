@@ -1,0 +1,63 @@
+{
+  "strategy": {
+    "name": "BTCUSDT \u00b7 15m \u00b7 Bollinger Band Re-entry \u00b7 LONG/SHORT",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m"
+    },
+    "direction": "both",
+    "indicators": [
+      {
+        "id": "bb",
+        "type": "BOLLINGER_BANDS",
+        "period": 20,
+        "stddev": 2
+      }
+    ],
+    "entries": {
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close[1]",
+            "operator": "less_than",
+            "right": "bb.lower[1]"
+          },
+          {
+            "left": "close",
+            "operator": "greater_than",
+            "right": "bb.lower"
+          }
+        ]
+      },
+      "short": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close[1]",
+            "operator": "greater_than",
+            "right": "bb.upper[1]"
+          },
+          {
+            "left": "close",
+            "operator": "less_than",
+            "right": "bb.upper"
+          }
+        ]
+      }
+    },
+    "risk": {
+      "account_risk_percent": 1,
+      "max_notional_multiple": 1,
+      "stop_loss": {
+        "type": "percent",
+        "value": 0.8
+      },
+      "take_profit": {
+        "type": "risk_reward",
+        "value": 2.5
+      }
+    },
+    "execution": "next_candle_open"
+  }
+}

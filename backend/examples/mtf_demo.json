@@ -1,0 +1,82 @@
+{
+  "strategy": {
+    "name": "4H structure bias + 15m sweep + 5m CHoCH FVG",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "5m"
+    },
+    "swing_length": 3,
+    "sequence": [
+      {
+        "id": "sweep",
+        "event": "liquidity_sweep",
+        "direction": "bullish",
+        "timeframe": "15m"
+      },
+      {
+        "id": "structure",
+        "event": "choch",
+        "direction": "bullish",
+        "within_bars": 15,
+        "timeframe": "5m"
+      },
+      {
+        "id": "gap",
+        "event": "fvg",
+        "direction": "bullish",
+        "within_bars": 10,
+        "timeframe": "5m"
+      },
+      {
+        "id": "retest",
+        "event": "zone_retest",
+        "direction": "bullish",
+        "reference": "$gap.zone",
+        "within_bars": 20,
+        "timeframe": "5m"
+      }
+    ],
+    "risk": {
+      "account_risk_percent": 1,
+      "stop_loss": {
+        "type": "reference_level",
+        "reference": "$sweep.low",
+        "buffer_percent": 0.1
+      },
+      "take_profit": {
+        "type": "risk_reward",
+        "value": 3
+      }
+    },
+    "invalidation": {
+      "condition": "close_below",
+      "reference": "$sweep.low"
+    },
+    "indicators": [
+      {
+        "id": "htf_bias",
+        "type": "STRUCTURE_BIAS",
+        "timeframe": "4h"
+      }
+    ],
+    "bias": {
+      "mode": "all",
+      "conditions": [
+        {
+          "left": "htf_bias",
+          "operator": "equal_to",
+          "right": 1
+        }
+      ]
+    }
+  },
+  "data": {
+    "source": "demo",
+    "count": 15000
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 4,
+    "slippage_bps": 2
+  }
+}

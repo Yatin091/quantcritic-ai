@@ -1,0 +1,63 @@
+{
+  "strategy": {
+    "name": "BTCUSDT \u00b7 15m \u00b7 Stochastic RSI Reversal",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m"
+    },
+    "direction": "both",
+    "indicators": [
+      {
+        "id": "sr",
+        "type": "STOCH_RSI",
+        "period": 14,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      }
+    ],
+    "entries": {
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "sr.k",
+            "operator": "crosses_above",
+            "right": 20
+          }
+        ]
+      },
+      "short": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "sr.k",
+            "operator": "crosses_below",
+            "right": 80
+          }
+        ]
+      }
+    },
+    "risk": {
+      "account_risk_percent": 1,
+      "max_notional_multiple": 1,
+      "stop_loss": {
+        "type": "percent",
+        "value": 0.8
+      },
+      "take_profit": {
+        "type": "risk_reward",
+        "value": 2.5
+      }
+    }
+  },
+  "data": {
+    "source": "demo",
+    "count": 15000
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 4,
+    "slippage_bps": 2
+  }
+}

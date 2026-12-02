@@ -1,0 +1,29 @@
+{
+  "name": "Daily UTC candle direction",
+  "market": {
+    "symbol": "BTCUSDT",
+    "timeframe": "5m"
+  },
+  "direction": "dynamic",
+  "schedule": {
+    "timezone": "UTC",
+    "candle_open_time": "12:00",
+    "frequency": "daily",
+    "max_trades_per_day": 1,
+    "signal": "candle_direction",
+    "doji": "skip"
+  },
+  "risk": {
+    "account_risk_percent": 1,
+    "max_notional_multiple": 1,
+    "point_size_source": "exchange_tick_size",
+    "stop_loss": {
+      "type": "fixed_points",
+      "value": 200
+    },
+    "take_profit": {
+      "type": "fixed_points",
+      "value": 600
+    }
+  }
+}

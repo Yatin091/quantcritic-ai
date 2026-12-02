@@ -1,0 +1,162 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "ETHUSDT 4H EMA Crossover Swing \u2014 touch BE",
+    "market": {
+      "symbol": "ETHUSDT",
+      "timeframe": "4h"
+    },
+    "direction": "both",
+    "schedule": null,
+    "trading_window": null,
+    "swing_length": 3,
+    "indicators": [
+      {
+        "id": "daily_ema200",
+        "type": "EMA",
+        "timeframe": "1d",
+        "period": 200,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2,
+        "multiplier": 3,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      },
+      {
+        "id": "ema20",
+        "type": "EMA",
+        "timeframe": null,
+        "period": 20,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2,
+        "multiplier": 3,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      },
+      {
+        "id": "ema50",
+        "type": "EMA",
+        "timeframe": null,
+        "period": 50,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2,
+        "multiplier": 3,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      }
+    ],
+    "bias": null,
+    "entry": null,
+    "entries": {
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "greater_than",
+            "right": "daily_ema200"
+          },
+          {
+            "left": "ema20",
+            "operator": "crosses_above",
+            "right": "ema50"
+          }
+        ]
+      },
+      "short": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "less_than",
+            "right": "daily_ema200"
+          },
+          {
+            "left": "ema20",
+            "operator": "crosses_below",
+            "right": "ema50"
+          }
+        ]
+      }
+    },
+    "sequence": [],
+    "setups": null,
+    "position_exit": {
+      "max_holding_bars": 180,
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "crosses_below",
+            "right": "ema50"
+          }
+        ]
+      },
+      "short": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "crosses_above",
+            "right": "ema50"
+          }
+        ]
+      }
+    },
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": null,
+      "account_risk_usdt": 100,
+      "pip_size": null,
+      "max_notional_multiple": 1,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "signal_candle",
+        "value": 1,
+        "reference": null,
+        "buffer_percent": 0
+      },
+      "take_profit": {
+        "reference": null,
+        "type": "none",
+        "value": 3
+      },
+      "exit_management": {
+        "trailing_stop": null,
+        "breakeven": {
+          "trigger_r": 2,
+          "trigger_mode": "touch"
+        },
+        "partial_targets": [
+          {
+            "at_r": 2,
+            "quantity_percent": 50
+          }
+        ]
+      }
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "binance",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 4380
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 4,
+    "slippage_bps": 2
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "$defs": {
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "title": "Left",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "greater_than",
+            "less_than",
+            "equal_to",
+            "crosses_above",
+            "crosses_below",
+            "greater_or_equal",
+            "less_or_equal"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "right": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Right"
+        }
+      },
+      "required": [
+        "left",
+        "operator",
+        "right"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "ConditionGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "all",
+          "enum": [
+            "all",
+            "any",
+            "not"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Condition"
+              },
+              {
+                "$ref": "#/$defs/ConditionGroup"
+              }
+            ]
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Conditions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "conditions"
+      ],
+      "title": "ConditionGroup",
+      "type": "object"
+    },
+    "DirectionalEntries": {
+      "additionalProperties": false,
+      "properties": {
+        "long": {
+          "$ref": "#/$defs/ConditionGroup"
+        },
+        "short": {
+          "$ref": "#/$defs/ConditionGroup"
+        }
+      },
+      "required": [
+        "long",
+        "short"
+      ],
+      "title": "DirectionalEntries",
+      "type": "object"
+    },
+    "EventStep": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,39}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "event": {
+          "enum": [
+            "liquidity_sweep",
+            "bos",
+            "choch",
+            "fvg",
+            "zone_retest",
+            "breakout",
+            "level_retest",
+            "engulfing",
+            "swing_high",
+            "swing_low",
+            "order_block",
+            "equal_highs",
+            "equal_lows",
+            "displacement"
+          ],
+          "title": "Event",
+          "type": "string"
+        },
+        "timeframe": {
+          "anyOf": [
+            {
+              "enum": [
+                "1m",
+                "5m",
+                "15m",
+                "30m",
+                "1h",
+                "4h",
+                "1d"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeframe"
+        },
+        "direction": {
+          "default": "bullish",
+          "enum": [
+            "bullish",
+            "bearish"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "within_bars": {
+          "default": 20,
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Within Bars",
+          "type": "integer"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference"
+        },
+        "tolerance_percent": {
+          "default": 0.2,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Tolerance Percent",
+          "type": "number"
+        },
+        "confirmation": {
+          "default": "directional_close",
+          "enum": [
+            "touch",
+            "directional_close"
+          ],
+          "title": "Confirmation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "event"
+      ],
+      "title": "EventStep",
+      "type": "object"
+    },
+    "Indicator": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,39}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "EMA",
+            "SMA",
+            "RSI",
+            "ATR",
+            "ADX",
+            "MACD",
+            "STRUCTURE_BIAS",
+            "RANGE_POSITION",
+            "BOLLINGER_BANDS",
+            "SUPERTREND",
+            "VWAP",
+            "STOCH_RSI",
+            "DONCHIAN"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "timeframe": {
+          "anyOf": [
+            {
+              "enum": [
+                "1m",
+                "5m",
+                "15m",
+                "30m",
+                "1h",
+                "4h",
+                "1d"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeframe"
+        },
+        "period": {
+          "default": 14,
+          "maximum": 500,
+          "minimum": 2,
+          "title": "Period",
+          "type": "integer"
+        },
+        "fast": {
+          "default": 12,
+          "maximum": 500,
+          "minimum": 2,
+          "title": "Fast",
+          "type": "integer"
+        },
+        "slow": {
+          "default": 26,
+          "maximum": 500,
+          "minimum": 2,
+          "title": "Slow",
+          "type": "integer"
+        },
+        "signal": {
+          "default": 9,
+          "maximum": 500,
+          "minimum": 2,
+          "title": "Signal",
+          "type": "integer"
+        },
+        "stddev": {
+          "default": 2,
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Stddev",
+          "type": "number"
+        },
+        "multiplier": {
+          "default": 3,
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Multiplier",
+          "type": "number"
+        },
+        "stochastic_period": {
+          "default": 14,
+          "maximum": 500,
+          "minimum": 2,
+          "title": "Stochastic Period",
+          "type": "integer"
+        },
+        "smooth_k": {
+          "default": 3,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Smooth K",
+          "type": "integer"
+        },
+        "smooth_d": {
+          "default": 3,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Smooth D",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "title": "Indicator",
+      "type": "object"
+    },
+    "Invalidation": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "title": "Reference",
+          "type": "string"
+        },
+        "condition": {
+          "enum": [
+            "close_below",
+            "close_above"
+          ],
+          "title": "Condition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "condition"
+      ],
+      "title": "Invalidation",
+      "type": "object"
+    },
+    "Market": {
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "default": "BTCUSDT",
+          "pattern": "^[A-Z0-9]{3,20}USDT$",
+          "title": "Symbol",
+          "type": "string"
+        },
+        "timeframe": {
+          "default": "15m",
+          "enum": [
+            "1m",
+            "5m",
+            "15m",
+            "30m",
+            "1h",
+            "4h",
+            "1d"
+          ],
+          "title": "Timeframe",
+          "type": "string"
+        }
+      },
+      "title": "Market",
+      "type": "object"
+    },
+    "Risk": {
+      "additionalProperties": false,
+      "properties": {
+        "account_risk_percent": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Account Risk Percent",
+          "type": "number"
+        },
+        "max_notional_multiple": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Max Notional Multiple",
+          "type": "number"
+        },
+        "point_size_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "exchange_tick_size",
+                "manual"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Point Size Source"
+        },
+        "point_size": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000000,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Point Size"
+        },
+        "stop_loss": {
+          "$ref": "#/$defs/StopLoss"
+        },
+        "take_profit": {
+          "$ref": "#/$defs/TakeProfit"
+        }
+      },
+      "title": "Risk",
+      "type": "object"
+    },
+    "Schedule": {
+      "additionalProperties": false,
+      "properties": {
+        "timezone": {
+          "const": "UTC",
+          "default": "UTC",
+          "title": "Timezone",
+          "type": "string"
+        },
+        "candle_open_time": {
+          "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+          "title": "Candle Open Time",
+          "type": "string"
+        },
+        "frequency": {
+          "const": "daily",
+          "default": "daily",
+          "title": "Frequency",
+          "type": "string"
+        },
+        "max_trades_per_day": {
+          "const": 1,
+          "default": 1,
+          "title": "Max Trades Per Day",
+          "type": "integer"
+        },
+        "signal": {
+          "const": "candle_direction",
+          "default": "candle_direction",
+          "title": "Signal",
+          "type": "string"
+        },
+        "doji": {
+          "const": "skip",
+          "default": "skip",
+          "title": "Doji",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candle_open_time"
+      ],
+      "title": "Schedule",
+      "type": "object"
+    },
+    "StopLoss": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "default": "percent",
+          "enum": [
+            "percent",
+            "reference_level",
+            "atr",
+            "fixed_points"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 100000000,
+          "title": "Value",
+          "type": "number"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference"
+        },
+        "buffer_percent": {
+          "default": 0,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Buffer Percent",
+          "type": "number"
+        }
+      },
+      "title": "StopLoss",
+      "type": "object"
+    },
+    "TakeProfit": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "default": "risk_reward",
+          "enum": [
+            "percent",
+            "risk_reward",
+            "fixed_points"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "default": 3,
+          "exclusiveMinimum": 0,
+          "maximum": 100000000,
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "title": "TakeProfit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "market": {
+      "$ref": "#/$defs/Market"
+    },
+    "direction": {
+      "default": "long",
+      "enum": [
+        "long",
+        "short",
+        "dynamic",
+        "both"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "schedule": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Schedule"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "swing_length": {
+      "default": 3,
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Swing Length",
+      "type": "integer"
+    },
+    "indicators": {
+      "items": {
+        "$ref": "#/$defs/Indicator"
+      },
+      "maxItems": 30,
+      "title": "Indicators",
+      "type": "array"
+    },
+    "bias": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConditionGroup"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "entry": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConditionGroup"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "entries": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DirectionalEntries"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sequence": {
+      "items": {
+        "$ref": "#/$defs/EventStep"
+      },
+      "maxItems": 12,
+      "title": "Sequence",
+      "type": "array"
+    },
+    "execution": {
+      "const": "next_candle_open",
+      "default": "next_candle_open",
+      "title": "Execution",
+      "type": "string"
+    },
+    "risk": {
+      "$ref": "#/$defs/Risk"
+    },
+    "invalidation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Invalidation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "Strategy",
+  "type": "object"
+}

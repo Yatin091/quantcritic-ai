@@ -1,0 +1,63 @@
+{
+  "strategy": {
+    "name": "Liquidity sweep + CHoCH + FVG retest",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m"
+    },
+    "swing_length": 3,
+    "sequence": [
+      {
+        "id": "sweep",
+        "event": "liquidity_sweep",
+        "direction": "bullish"
+      },
+      {
+        "id": "structure",
+        "event": "choch",
+        "direction": "bullish",
+        "within_bars": 15
+      },
+      {
+        "id": "gap",
+        "event": "fvg",
+        "direction": "bullish",
+        "within_bars": 10
+      },
+      {
+        "id": "retest",
+        "event": "zone_retest",
+        "direction": "bullish",
+        "reference": "$gap.zone",
+        "within_bars": 20
+      }
+    ],
+    "risk": {
+      "account_risk_percent": 1,
+      "stop_loss": {
+        "type": "reference_level",
+        "reference": "$sweep.low",
+        "buffer_percent": 0.1
+      },
+      "take_profit": {
+        "type": "risk_reward",
+        "value": 3
+      }
+    },
+    "invalidation": {
+      "condition": "close_below",
+      "reference": "$sweep.low"
+    }
+  },
+  "data": {
+    "source": "binance_cache",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 70080
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 4,
+    "slippage_bps": 2
+  }
+}

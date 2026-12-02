@@ -1,0 +1,161 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "ETHUSDT 1h EMA 20/50 RSI 14 ATR Trailing",
+    "market": {
+      "symbol": "ETHUSDT",
+      "timeframe": "1h"
+    },
+    "direction": "both",
+    "schedule": null,
+    "trading_window": null,
+    "allowed_weekdays": null,
+    "max_trades_per_day": null,
+    "swing_length": 3,
+    "indicators": [
+      {
+        "id": "ema20",
+        "type": "EMA",
+        "timeframe": null,
+        "period": 20,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2,
+        "multiplier": 3,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      },
+      {
+        "id": "ema50",
+        "type": "EMA",
+        "timeframe": null,
+        "period": 50,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2,
+        "multiplier": 3,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      },
+      {
+        "id": "rsi14",
+        "type": "RSI",
+        "timeframe": null,
+        "period": 14,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2,
+        "multiplier": 3,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      },
+      {
+        "id": "atr14",
+        "type": "ATR",
+        "timeframe": null,
+        "period": 14,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2,
+        "multiplier": 3,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      }
+    ],
+    "bias": null,
+    "entry": null,
+    "entries": {
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "ema20",
+            "operator": "crosses_above",
+            "right": "ema50"
+          },
+          {
+            "left": "rsi14",
+            "operator": "greater_than",
+            "right": 50
+          }
+        ]
+      },
+      "short": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "ema20",
+            "operator": "crosses_below",
+            "right": "ema50"
+          },
+          {
+            "left": "rsi14",
+            "operator": "less_than",
+            "right": 50
+          }
+        ]
+      }
+    },
+    "sequence": [],
+    "setups": null,
+    "setup_tracking": "auto",
+    "position_exit": null,
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": 1,
+      "sizing_policy": "rpt_initial",
+      "account_risk_usdt": null,
+      "fixed_quantity": null,
+      "pip_size": null,
+      "max_notional_multiple": null,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "atr",
+        "value": 2,
+        "reference": null,
+        "buffer_percent": 0,
+        "buffer_price_distance": 0,
+        "short_reference": null
+      },
+      "take_profit": {
+        "reference": null,
+        "type": "none",
+        "value": 3
+      },
+      "exit_management": {
+        "trailing_stop": {
+          "type": "atr",
+          "value": 2,
+          "activation_r": 1,
+          "atr_id": "atr14",
+          "activation_mode": "touch",
+          "basis": "favorable_extreme"
+        },
+        "breakeven": null,
+        "stop_locks": [],
+        "partial_targets": []
+      }
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "binance",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 17520
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 4,
+    "slippage_bps": 2
+  }
+}

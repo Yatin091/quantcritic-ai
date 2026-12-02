@@ -1,0 +1,125 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "EMA crossover",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m"
+    },
+    "direction": "both",
+    "schedule": null,
+    "trading_window": null,
+    "allowed_weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday"
+    ],
+    "max_trades_per_day": null,
+    "swing_length": 3,
+    "indicators": [
+      {
+        "id": "fast",
+        "type": "EMA",
+        "timeframe": null,
+        "period": 9,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2.0,
+        "multiplier": 3.0,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      },
+      {
+        "id": "slow",
+        "type": "EMA",
+        "timeframe": null,
+        "period": 15,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2.0,
+        "multiplier": 3.0,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      }
+    ],
+    "bias": null,
+    "entry": null,
+    "entries": {
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "fast",
+            "operator": "crosses_above",
+            "right": "slow"
+          }
+        ]
+      },
+      "short": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "fast",
+            "operator": "crosses_below",
+            "right": "slow"
+          }
+        ]
+      }
+    },
+    "sequence": [],
+    "setups": null,
+    "position_exit": null,
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": 1.0,
+      "sizing_policy": "rpt_initial",
+      "account_risk_usdt": null,
+      "fixed_quantity": null,
+      "pip_size": null,
+      "max_notional_multiple": null,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "signal_candle",
+        "value": 1.0,
+        "reference": null,
+        "buffer_percent": 0.0,
+        "buffer_price_distance": 200.0,
+        "short_reference": null
+      },
+      "take_profit": {
+        "reference": null,
+        "type": "risk_reward",
+        "value": 4.0
+      },
+      "exit_management": {
+        "trailing_stop": null,
+        "breakeven": {
+          "trigger_r": 2.0,
+          "trigger_mode": "touch"
+        },
+        "stop_locks": [],
+        "partial_targets": []
+      }
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "binance",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 70080,
+    "candles": null
+  },
+  "settings": {
+    "initial_capital": 10000.0,
+    "fee_bps": 4.0,
+    "slippage_bps": 2.0
+  }
+}

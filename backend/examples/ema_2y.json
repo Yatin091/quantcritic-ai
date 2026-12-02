@@ -1,0 +1,63 @@
+{
+  "strategy": {
+    "name": "EMA crossover + RSI",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m"
+    },
+    "indicators": [
+      {
+        "id": "fast",
+        "type": "EMA",
+        "period": 9
+      },
+      {
+        "id": "slow",
+        "type": "EMA",
+        "period": 21
+      },
+      {
+        "id": "rsi",
+        "type": "RSI",
+        "period": 14
+      }
+    ],
+    "entry": {
+      "mode": "all",
+      "conditions": [
+        {
+          "left": "fast",
+          "operator": "crosses_above",
+          "right": "slow"
+        },
+        {
+          "left": "rsi",
+          "operator": "greater_than",
+          "right": 50
+        }
+      ]
+    },
+    "risk": {
+      "account_risk_percent": 1,
+      "stop_loss": {
+        "type": "percent",
+        "value": 1
+      },
+      "take_profit": {
+        "type": "risk_reward",
+        "value": 3
+      }
+    }
+  },
+  "data": {
+    "source": "binance_cache",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 70080
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 4,
+    "slippage_bps": 2
+  }
+}

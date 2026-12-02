@@ -1,0 +1,242 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "BTCUSDT 5m Scalping EMA200 Sweep CHoCH FVG Rejection",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "5m"
+    },
+    "direction": "both",
+    "schedule": null,
+    "trading_window": null,
+    "swing_length": 5,
+    "indicators": [
+      {
+        "id": "ema_htf",
+        "type": "EMA",
+        "timeframe": "1h",
+        "period": 200,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2,
+        "multiplier": 3,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      }
+    ],
+    "bias": null,
+    "entry": null,
+    "entries": {
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "greater_than",
+            "right": "ema_htf"
+          }
+        ]
+      },
+      "short": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "less_than",
+            "right": "ema_htf"
+          }
+        ]
+      }
+    },
+    "sequence": [],
+    "setups": {
+      "long": {
+        "sequence": [
+          {
+            "id": "sweep",
+            "event": "liquidity_sweep",
+            "timeframe": null,
+            "direction": "bullish",
+            "within_bars": 20,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null
+          },
+          {
+            "id": "choch",
+            "event": "choch",
+            "timeframe": null,
+            "direction": "bullish",
+            "within_bars": 10,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null
+          },
+          {
+            "id": "gap",
+            "event": "fvg",
+            "timeframe": null,
+            "direction": "bullish",
+            "within_bars": 5,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null
+          },
+          {
+            "id": "ret",
+            "event": "zone_retest",
+            "timeframe": null,
+            "direction": "bullish",
+            "within_bars": 20,
+            "reference": "$gap.zone",
+            "tolerance_percent": 0,
+            "confirmation": "wick_rejection",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": false,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null
+          }
+        ],
+        "invalidation": null
+      },
+      "short": {
+        "sequence": [
+          {
+            "id": "sweep",
+            "event": "liquidity_sweep",
+            "timeframe": null,
+            "direction": "bearish",
+            "within_bars": 20,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null
+          },
+          {
+            "id": "choch",
+            "event": "choch",
+            "timeframe": null,
+            "direction": "bearish",
+            "within_bars": 10,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null
+          },
+          {
+            "id": "gap",
+            "event": "fvg",
+            "timeframe": null,
+            "direction": "bearish",
+            "within_bars": 5,
+            "reference": null,
+            "tolerance_percent": 0.2,
+            "confirmation": "directional_close",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": true,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null
+          },
+          {
+            "id": "ret",
+            "event": "zone_retest",
+            "timeframe": null,
+            "direction": "bearish",
+            "within_bars": 20,
+            "reference": "$gap.zone",
+            "tolerance_percent": 0,
+            "confirmation": "wick_rejection",
+            "wick_fraction": 0.5,
+            "require_directional_body": true,
+            "close_outside_zone": false,
+            "max_opposite_wick_fraction": null,
+            "first_touch_only": false,
+            "min_displacement_ratio": null
+          }
+        ],
+        "invalidation": null
+      }
+    },
+    "position_exit": {
+      "max_holding_bars": 48,
+      "long": null,
+      "short": null
+    },
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": null,
+      "account_risk_usdt": 100,
+      "pip_size": null,
+      "max_notional_multiple": 1,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "reference_level",
+        "reference": "$sweep.low",
+        "short_reference": "$sweep.high",
+        "buffer_price_distance": 50,
+        "buffer_percent": 0,
+        "value": 1
+      },
+      "take_profit": {
+        "reference": null,
+        "type": "risk_reward",
+        "value": 3
+      },
+      "exit_management": {
+        "trailing_stop": null,
+        "breakeven": {
+          "trigger_r": 1.5,
+          "trigger_mode": "touch"
+        },
+        "partial_targets": []
+      }
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "binance",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 210240
+  },
+  "settings": {
+    "initial_capital": 10000,
+    "fee_bps": 4,
+    "slippage_bps": 2
+  }
+}

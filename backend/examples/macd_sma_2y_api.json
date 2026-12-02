@@ -1,0 +1,109 @@
+{
+  "strategy": {
+    "version": "1.0",
+    "name": "BTCUSDT 1h SMA 100 and MACD Crossover",
+    "market": {
+      "symbol": "BTCUSDT",
+      "timeframe": "1h"
+    },
+    "direction": "both",
+    "schedule": null,
+    "swing_length": 3,
+    "indicators": [
+      {
+        "id": "sma100",
+        "type": "SMA",
+        "timeframe": null,
+        "period": 100,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2.0,
+        "multiplier": 3.0,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      },
+      {
+        "id": "macd",
+        "type": "MACD",
+        "timeframe": null,
+        "period": 14,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "stddev": 2.0,
+        "multiplier": 3.0,
+        "stochastic_period": 14,
+        "smooth_k": 3,
+        "smooth_d": 3
+      }
+    ],
+    "bias": null,
+    "entry": null,
+    "entries": {
+      "long": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "greater_than",
+            "right": "sma100"
+          },
+          {
+            "left": "macd",
+            "operator": "crosses_above",
+            "right": "macd.signal"
+          }
+        ]
+      },
+      "short": {
+        "mode": "all",
+        "conditions": [
+          {
+            "left": "close",
+            "operator": "less_than",
+            "right": "sma100"
+          },
+          {
+            "left": "macd",
+            "operator": "crosses_below",
+            "right": "macd.signal"
+          }
+        ]
+      }
+    },
+    "sequence": [],
+    "execution": "next_candle_open",
+    "risk": {
+      "account_risk_percent": 1.0,
+      "max_notional_multiple": 1.0,
+      "point_size_source": null,
+      "point_size": null,
+      "stop_loss": {
+        "type": "percent",
+        "value": 1.2,
+        "reference": null,
+        "buffer_percent": 0.0
+      },
+      "take_profit": {
+        "type": "risk_reward",
+        "value": 2.0
+      },
+      "exit_management": null
+    },
+    "invalidation": null
+  },
+  "data": {
+    "source": "binance",
+    "start_ms": 1732492800000,
+    "end_ms": 1795564800000,
+    "count": 17520,
+    "candles": null
+  },
+  "settings": {
+    "initial_capital": 10000.0,
+    "fee_bps": 4.0,
+    "slippage_bps": 2.0
+  }
+}
